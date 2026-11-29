@@ -161,15 +161,7 @@
       background: #FFFFFF;
     }
 
-    /*
-      Cada gráfico tiene una altura independiente.
-      Así evitamos imponer la misma altura
-      a visualizaciones de formatos diferentes.
-    */
-
-    .grafico-argentina iframe {
-      height: 650px;
-    }
+    /* ALTURAS DE LOS GRÁFICOS */
 
     .grafico-mapa iframe {
       height: 720px;
@@ -177,6 +169,10 @@
 
     .grafico-top10 iframe {
       height: 690px;
+    }
+
+    .grafico-comparacion iframe {
+      height: 700px;
     }
 
     /* TRANSICIONES ENTRE CAPÍTULOS */
@@ -256,16 +252,16 @@
         padding: 10px;
       }
 
-      .grafico-argentina iframe {
-        height: 550px;
-      }
-
       .grafico-mapa iframe {
         height: 570px;
       }
 
       .grafico-top10 iframe {
         height: 580px;
+      }
+
+      .grafico-comparacion iframe {
+        height: 600px;
       }
     }
 
@@ -290,16 +286,16 @@
         border-radius: 9px;
       }
 
-      .grafico-argentina iframe {
-        height: 480px;
-      }
-
       .grafico-mapa iframe {
         height: 470px;
       }
 
       .grafico-top10 iframe {
         height: 540px;
+      }
+
+      .grafico-comparacion iframe {
+        height: 550px;
       }
 
       .transicion {
@@ -310,6 +306,7 @@
     /* ACCESIBILIDAD */
 
     @media (prefers-reduced-motion: reduce) {
+
       .revelar {
         opacity: 1;
         transform: none;
@@ -341,8 +338,10 @@
 
     <p>
       ¿Cómo cambió la fecundidad entre 1960 y 2024?
-      Un recorrido desde Argentina hacia el mundo
-      para explorar una transformación global.
+      Un recorrido visual para explorar su evolución
+      en el mundo, identificar los países con mayores
+      disminuciones y observar su relación con
+      la esperanza de vida en Argentina.
     </p>
 
     <div class="scroll">
@@ -369,69 +368,22 @@
       promedio de hijos por mujer.
       A partir de datos del Banco Mundial,
       exploramos cómo evolucionó este indicador
-      en Argentina y en el resto del mundo.
+      entre 1960 y 2024, comenzando por una
+      mirada global y terminando con el caso
+      de Argentina.
     </p>
 
   </section>
 
 
-  <!-- GRÁFICO 1: ARGENTINA -->
+  <!-- GRÁFICO 1: MAPA MUNDIAL -->
 
   <section class="seccion">
 
     <div class="encabezado revelar">
 
       <div class="etiqueta">
-        01 / Argentina
-      </div>
-
-      <h2>
-        ¿Cómo evolucionó la fecundidad en Argentina?
-      </h2>
-
-      <p>
-        Comenzamos observando cómo cambió
-        la cantidad promedio de hijos por mujer
-        en Argentina a lo largo de las décadas.
-      </p>
-
-    </div>
-
-    <div class="grafico grafico-argentina revelar">
-
-      <iframe
-        title="Evolución de la fecundidad en Argentina"
-        src="https://flo.uri.sh/visualisation/31039667/embed"
-        loading="lazy"
-        allowfullscreen>
-      </iframe>
-
-    </div>
-
-  </section>
-
-
-  <!-- TRANSICIÓN 1 -->
-
-  <section class="transicion">
-
-    <p class="revelar">
-      Pero ¿esta disminución ocurrió solamente
-      en Argentina o
-      <span>también en el resto del mundo?</span>
-    </p>
-
-  </section>
-
-
-  <!-- GRÁFICO 2: MAPA MUNDIAL -->
-
-  <section class="seccion">
-
-    <div class="encabezado revelar">
-
-      <div class="etiqueta">
-        02 / El mundo
+        01 / El mundo
       </div>
 
       <h2>
@@ -439,9 +391,11 @@
       </h2>
 
       <p>
-        El mapa animado permite explorar
-        la evolución de la fecundidad
-        y comparar las diferencias entre países.
+        Comenzamos explorando cómo evolucionó
+        la fecundidad en los distintos países.
+        El mapa animado permite observar
+        los cambios a lo largo del tiempo
+        y comparar las diferencias entre territorios.
       </p>
 
     </div>
@@ -460,27 +414,27 @@
   </section>
 
 
-  <!-- TRANSICIÓN 2 -->
+  <!-- TRANSICIÓN 1 -->
 
   <section class="transicion">
 
     <p class="revelar">
-      La fecundidad disminuyó en muchos países,
-      pero <span>¿dónde se registraron
-      las mayores caídas?</span>
+      La fecundidad cambió en gran parte del mundo,
+      pero <span>¿en qué países se registraron
+      las mayores disminuciones?</span>
     </p>
 
   </section>
 
 
-  <!-- GRÁFICO 3: TOP 10 -->
+  <!-- GRÁFICO 2: TOP 10 -->
 
   <section class="seccion">
 
     <div class="encabezado revelar">
 
       <div class="etiqueta">
-        03 / Las mayores caídas
+        02 / Las mayores caídas
       </div>
 
       <h2>
@@ -489,8 +443,10 @@
 
       <p>
         Comparamos la tasa de fecundidad
-        de 1960 y 2024 en los diez países
-        con las mayores reducciones.
+        de 1960 y 2024 para identificar
+        los diez países donde más disminuyó.
+        La distancia entre los puntos permite
+        visualizar la magnitud de cada cambio.
       </p>
 
     </div>
@@ -500,6 +456,57 @@
       <iframe
         title="Top 10 de países con mayor caída de fecundidad"
         src="https://flo.uri.sh/visualisation/31040914/embed"
+        loading="lazy"
+        allowfullscreen>
+      </iframe>
+
+    </div>
+
+  </section>
+
+
+  <!-- TRANSICIÓN 2 -->
+
+  <section class="transicion">
+
+    <p class="revelar">
+      Pero la fecundidad no es lo único
+      que cambió con el paso del tiempo.
+      <span>¿Qué ocurrió con la esperanza de vida?</span>
+    </p>
+
+  </section>
+
+
+  <!-- GRÁFICO 3: CORRELACIÓN EN ARGENTINA -->
+
+  <section class="seccion">
+
+    <div class="encabezado revelar">
+
+      <div class="etiqueta">
+        03 / El caso de Argentina
+      </div>
+
+      <h2>
+        ¿Vivimos más mientras tenemos menos hijos?
+      </h2>
+
+      <p>
+        Para cerrar el recorrido, analizamos
+        la relación entre fecundidad y esperanza
+        de vida en Argentina entre 1960 y 2024.
+        Cada punto representa un año y las líneas
+        conectan los cambios a lo largo del tiempo.
+      </p>
+
+    </div>
+
+    <div class="grafico grafico-comparacion revelar">
+
+      <iframe
+        title="Relación entre fecundidad y esperanza de vida en Argentina"
+        src="https://flo.uri.sh/visualisation/31054893/embed"
         loading="lazy"
         allowfullscreen>
       </iframe>
@@ -522,11 +529,29 @@
     </h2>
 
     <p>
-      La evolución de Argentina, el mapa mundial
-      y la comparación entre países nos permiten
-      observar cómo disminuyó la fecundidad
-      a lo largo del tiempo, aunque con
-      diferencias importantes entre territorios.
+      A lo largo de este recorrido observamos
+      cómo evolucionó la fecundidad en el mundo
+      y cuáles fueron los países que registraron
+      las mayores disminuciones.
+    </p>
+
+    <p>
+      Finalmente, al analizar Argentina,
+      incorporamos la esperanza de vida
+      para explorar otra dimensión
+      de los cambios demográficos.
+      Entre 1960 y 2024, la cantidad promedio
+      de hijos por mujer disminuyó mientras
+      que la esperanza de vida aumentó.
+    </p>
+
+    <p>
+      Estas tendencias reflejan transformaciones
+      demográficas y sociales más amplias.
+      Aunque ambas variables evolucionaron
+      en sentidos opuestos, esto no significa
+      necesariamente que una sea la causa
+      de la otra.
     </p>
 
   </section>
@@ -535,6 +560,7 @@
   <!-- FOOTER -->
 
   <footer>
+
     Trabajo final · Visualización de la Información
 
     <div>
@@ -544,12 +570,14 @@
     <div>
       Visualizaciones realizadas en Flourish
     </div>
+
   </footer>
 
 
   <!-- ANIMACIONES AL HACER SCROLL -->
 
   <script>
+
     const elementos = document.querySelectorAll(".revelar");
 
     if ("IntersectionObserver" in window) {
@@ -584,6 +612,7 @@
       });
 
     }
+
   </script>
 
 </body>
