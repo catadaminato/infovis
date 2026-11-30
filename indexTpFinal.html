@@ -175,6 +175,33 @@
       height: 700px;
     }
 
+    /* NUEVO GRÁFICO: COMPLEMENTO DEL TOP 10 */
+
+    .complemento {
+      max-width: 850px;
+      margin: 85px auto 35px;
+      text-align: center;
+    }
+
+    .complemento h3 {
+      font-family: Georgia, serif;
+      font-size: clamp(25px, 3vw, 34px);
+      color: var(--violeta);
+      margin: 0 0 18px;
+    }
+
+    .complemento p {
+      color: var(--gris);
+      font-size: 17px;
+      line-height: 1.75;
+      max-width: 720px;
+      margin: auto;
+    }
+
+    .grafico-slope iframe {
+      height: 900px;
+    }
+
     /* TRANSICIONES ENTRE CAPÍTULOS */
 
     .transicion {
@@ -243,7 +270,6 @@
     /* PANTALLAS MEDIANAS */
 
     @media (max-width: 900px) {
-
       .seccion {
         padding: 75px 14px 90px;
       }
@@ -263,12 +289,15 @@
       .grafico-comparacion iframe {
         height: 600px;
       }
+
+      .grafico-slope iframe {
+        height: 800px;
+      }
     }
 
     /* CELULARES */
 
     @media (max-width: 600px) {
-
       .portada {
         min-height: 85vh;
       }
@@ -298,6 +327,19 @@
         height: 550px;
       }
 
+      .grafico-slope iframe {
+        height: 750px;
+      }
+
+      .complemento {
+        margin-top: 65px;
+        padding: 0 10px;
+      }
+
+      .complemento p {
+        font-size: 16px;
+      }
+
       .transicion {
         padding: 75px 20px;
       }
@@ -306,7 +348,6 @@
     /* ACCESIBILIDAD */
 
     @media (prefers-reduced-motion: reduce) {
-
       .revelar {
         opacity: 1;
         transform: none;
@@ -317,7 +358,6 @@
         scroll-behavior: auto;
       }
     }
-
   </style>
 </head>
 
@@ -461,19 +501,35 @@
       </iframe>
 
     </div>
-        <!-- CONTINUACIÓN DEL TOP 10 -->
-    
-    <h3>Una comparación más amplia</h3>
-    
-    <p>
-      Para complementar el gráfico anterior, comparamos los
-      10 países con mayores caídas de fecundidad con los
-      10 que registraron los menores cambios entre 1960 y 2024.
-    </p>
-    
-    <div class="flourish-embed flourish-slope"
-         data-src="visualisation/31091447">
+
+
+    <!-- COMPLEMENTO DEL TOP 10 -->
+
+    <div class="complemento revelar">
+
+      <h3>Una comparación más amplia</h3>
+
+      <p>
+        Para complementar el gráfico anterior,
+        comparamos los 10 países con mayores
+        disminuciones de fecundidad con los 10
+        que registraron los menores cambios
+        entre 1960 y 2024.
+      </p>
+
     </div>
+
+    <div class="grafico grafico-slope revelar">
+
+      <iframe
+        title="Comparación de países con mayores y menores cambios de fecundidad"
+        src="https://flo.uri.sh/visualisation/31091447/embed"
+        loading="lazy"
+        allowfullscreen>
+      </iframe>
+
+    </div>
+
   </section>
 
 
@@ -505,13 +561,11 @@
       </h2>
 
       <p>
-
         Para cerrar el recorrido, analizamos
         la relación entre fecundidad y esperanza
         de vida en
         <strong style="color: #652D91; font-weight: 800;">Argentina</strong>
         entre 1960 y 2024.
-
       </p>
 
     </div>
@@ -564,7 +618,7 @@
       demográficas y sociales más amplias.
       Aunque ambas variables evolucionaron
       en sentidos opuestos, esto no significa
-      necesariamente que una sea la causa unica
+      necesariamente que una sea la causa única
       de la otra.
     </p>
 
@@ -591,7 +645,6 @@
   <!-- ANIMACIONES AL HACER SCROLL -->
 
   <script>
-
     const elementos = document.querySelectorAll(".revelar");
 
     if ("IntersectionObserver" in window) {
@@ -626,7 +679,6 @@
       });
 
     }
-
   </script>
 
 </body>
